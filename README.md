@@ -1,6 +1,6 @@
 # TCSS 600 Independent Study: Cloud-Supervised Local LLM Workers
 
-Aayush Modi, University of Washington Tacoma. Advisor: Prof. Wei Cai. Autumn 2026. This README describes the study as of November 26, 2026.
+Aayush Modi, University of Washington Tacoma. Advisor: Prof. Wei Cai. Autumn 2026. This README describes the study as of November 29, 2026.
 
 ## The study
 
@@ -58,7 +58,7 @@ Evaluation set: 20 patients, 200 questions, of which the 91 record-dependent que
 Each folder is named after the weekly report it belongs to and runs on its own: modules used across weeks (`grader.py`, `data_loader.py`, `runlog.py`, `cloud_only.py`) are copied into each folder in the version used that week, and later scripts check the frozen ones by SHA-256. The weekly reports themselves are not in the repository.
 
 - `Weekly261014/`: Weeks 1 and 2. Pilot code on the lab machine (`bosgame/`) and on the laptop (`laptop/`), and the lab machine setup log.
-- `Weekly261021/`: Week 3. The baseline harness (data loader, rule-based grader, run logger), the 27B local-only, cloud-only and 4B chunked baselines, the regrade and hand-check tools, the hand-check results, the Week 3 status and the note on the 4B design.
+- `Weekly261021/`: Week 3. The baseline harness (data loader, rule-based grader, run logger), the 27B local-only, cloud-only and 4B chunked baselines, the regrade and hand-check tools, the Week 3 status and the note on the 4B design.
 - `Weekly261028/`: Week 4. JSON final answers, padding N = 2, the MinionS warmup runners for both workers, the frozen rules of October 24 and the lab machine log.
 - `Weekly261104/`: Week 5. The pre-registration and its dated correction, the shared-parts pipeline, the evaluation protocols and the paired tests.
 - `Weekly261111/`: Weeks 6 and 7. The amendments of November 11 and 13, the closed-book script and the script that forms the record-dependent set, cloud alone with its tests, the guarded 4B worker calls and the 4B alone vote.
@@ -76,6 +76,8 @@ Each folder is named after the weekly report it belongs to and runs on its own: 
 ## Reporting rule
 
 Every number in a weekly report states the protocol, the worker model, the supervisor model and the grading method. Run logs store full prompts and answers so every reported number can be checked against the code and the logs; they contain benchmark text and stay out of the repository.
+
+On November 29 I removed three files that held LongHealth answer-option text: `Weekly261014/bosgame/pilot_results_27b.json`, `Weekly261014/bosgame/pilot_results_27b_batch2.json` and `Weekly261021/handcheck-results.md`. Earlier commits still contain them. `Weekly261014/bosgame/grade_hardened.py` reads the two pilot files; `pilot_27b.py` writes such a file on the lab machine (the version kept here writes the second batch). The hand-check totals are in `Weekly261021/progress-status.md`, and the `grader.py` comments that name `docs/handcheck-results.md` are left as they are, because later scripts check those files by SHA-256.
 
 ## Paths before the reorganization of November 2
 
