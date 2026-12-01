@@ -1,0 +1,105 @@
+{
+ "note": "Inputs of rebuild_tables.py. Logs are not in the repository (they contain benchmark text); their names and SHA-256 are listed so a rebuild can prove it used the same files.",
+ "files": {
+  "set": {
+   "root": "logs",
+   "path": "closed-book-eval-2026-11-11/record_dependent_set.json",
+   "sha256": "d288c67194ec25e2daa29b8c71a7416190c1e1942154ddbe6923306dc862e7d7"
+  },
+  "cloud_alone": {
+   "root": "logs",
+   "path": "cloud-alone-2026-11-12/cloud_alone_eval_pad2_json_20261112_184845.jsonl",
+   "sha256": "403081f5013896b75a833ea11b2cc75ba91b30a951938e28cde7f866ee2eab40"
+  },
+  "scores_4b": {
+   "root": "logs",
+   "path": "c2evalscore-20261116-1127/c2_logs/scores_4b_eval_c2evalscore.jsonl",
+   "sha256": "b4a26a9344844ce8990794a0614bac8cb27f529ee5d8fa63fa9f3b5de7f24cec"
+  },
+  "shared_4b": {
+   "root": "logs",
+   "path": "c2evalscore-20261116-1127/c2_logs/shared_4b_eval_c2eval.jsonl",
+   "sha256": "e6dddf1e811e36729282856d73d27a6cf29eafba9b5c33abffd834915cf5065d"
+  },
+  "local_alone_4b": {
+   "root": "logs",
+   "path": "la_eval-20261116-1033/c2_logs/local_alone_4b_eval_la_eval.jsonl",
+   "sha256": "d669d85f3d8bc7b2a8bb01fc7c29eb3f4ae95f9dda7979124388bea557eb0601"
+  },
+  "calls_shared_4b": {
+   "root": "logs",
+   "path": "c2evalscore-20261116-1127/c2_logs/calls_4b_eval_c2eval.jsonl",
+   "sha256": "6961d2331cfc7a6a7ac2e81490f3c1e7e379db3873db97e9e16680db39f96123"
+  },
+  "calls_score_4b": {
+   "root": "logs",
+   "path": "c2evalscore-20261116-1127/c2_logs/calls_score_4b_eval_c2evalscore.jsonl",
+   "sha256": "3283cc2a223660a06f2b70d1407ce1a0f8992105de7c4eb77fe6a64c34679bfc"
+  },
+  "scores_27b": {
+   "root": "logs",
+   "path": "c3-27b-20261123/scores_27b_eval_eval27.jsonl",
+   "sha256": "e5a8ff80f610258564663c239e4fb34e016de1686e1eaebc72aa0d46b85677ad"
+  },
+  "shared_27b": {
+   "root": "logs",
+   "path": "c3-27b-20261123/shared_27b_eval_20261102_051205.jsonl",
+   "sha256": "43577a5ecc17a3ba6cdba62253499994941538212e1117f4c9f69c94b6359960"
+  },
+  "local_alone_27b": {
+   "root": "logs",
+   "path": "c27-alone-20261124/local_alone_27b_eval_la27_eval.jsonl",
+   "sha256": "7a31782084b54ed6cc942284963e640fd51d115beaf9e045820916426f51a79a"
+  },
+  "calls_trace_27b": {
+   "root": "logs",
+   "path": "c3-27b-20261123/calls_score_27b_eval_trace27.jsonl",
+   "sha256": "4fb5f4550953ceda97e97dc3dfe107792ef0cecb31972e7dc8912847354e98ff"
+  },
+  "calls_score_27b": {
+   "root": "logs",
+   "path": "c3-27b-20261123/calls_score_27b_eval_eval27.jsonl",
+   "sha256": "9349523ad06f8bf0671c029726dd22d383b18d5c9144c29a4763f4d1205ad31c"
+  },
+  "reported_4b": {
+   "root": "logs",
+   "path": "analysis-20261116-1142/question_a_results.json",
+   "sha256": "827edc9987549e0a9598dea5b918ce6d398ff36907250f9c83180a9f54de4343"
+  },
+  "reported_27b": {
+   "root": "logs",
+   "path": "c27-alone-scoring-20261124/question_a_27b_with_alone_results.json",
+   "sha256": "9119540d71cdf7610a62d739b2ef50cb0ff71577e98399b47e16cc922cf2e6b1"
+  },
+  "reported_alone": {
+   "root": "logs",
+   "path": "c27-alone-scoring-20261124/local_alone_27b_vs_4b.json",
+   "sha256": "c59fea858c9c19b10d11d0931a1968fda6f738ed4cfef3d57cf686c643f7e141"
+  },
+  "analyze_a": {
+   "root": "code",
+   "path": "Weekly261118/analyze_a.py",
+   "sha256": "a957b71437baf7b305bacb81815d9a9857d6d2cad346857728535fdd25035889"
+  },
+  "paired_tests": {
+   "root": "code",
+   "path": "Weekly261104/paired_tests.py",
+   "sha256": "986c56ca281679dc3deab5db57c3fd04b9ca7d86306da89aab135791213f35d1"
+  },
+  "compare_local_alone": {
+   "root": "code",
+   "path": "Weekly261125/compare_local_alone.py",
+   "sha256": "e8d458e3b866df55cc806a5ff9ab38493635741849a74e705a95785d82ceb103"
+  }
+ },
+ "calls": {
+  "4b": [
+   "calls_shared_4b",
+   "calls_score_4b"
+  ],
+  "27b": [
+   "calls_trace_27b",
+   "calls_score_27b"
+  ]
+ }
+}
