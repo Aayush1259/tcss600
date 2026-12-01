@@ -1,6 +1,6 @@
 # TCSS 600 Independent Study: Cloud-Supervised Local LLM Workers
 
-Aayush Modi, University of Washington Tacoma. Advisor: Prof. Wei Cai. Autumn 2026. This README describes the study as of November 29, 2026.
+Aayush Modi, University of Washington Tacoma. Advisor: Prof. Wei Cai. Autumn 2026. This README describes the study as of December 1, 2026.
 
 ## The study
 
@@ -25,12 +25,12 @@ Evaluation set: 20 patients, 200 questions, of which the 91 record-dependent que
 | check every step | 49 (worse) | 75 (inconclusive) | 139 | 175 |
 | triggered log-prob (exploratory) | 46 | 76 | 137 | 177 |
 | local alone, per-chunk vote (no supervisor) | 35 | 56 | 107 | 139 |
-| 27B alone, whole record in one call (Option A) | | to come | | to come |
+| 27B alone, whole record in one call (Option A) | | run, not yet scored | | run, not yet scored |
 
 - The words in parentheses are verdicts by the rule of my amendment of November 12: an arm is close if the whole 95 percent patient cluster interval of its difference from cloud alone lies above minus 10 points, worse if it lies below, and inconclusive otherwise.
 - Plan once used about a tenth of cloud alone's cloud dollars with either worker. That saves about 2.4 cents per question for minutes of local worker time, which has little practical value.
 - The 27B results are exploratory. The 27B supervised arms come from a run of November 6, before my current guards; no prompt in it was cut.
-- Sources: the 4B results in `Weekly261118/results/` (from `Weekly261118/analyze_a.py`); 27B alone (Option B) from `Weekly261125/local_alone_27b.py`, analyzed with the same `analyze_a.py`. A per-question results file and a script that rebuilds every table follow in `Weekly261202/` by December 2.
+- Sources: the 4B results in `Weekly261118/results/` (from `Weekly261118/analyze_a.py`); 27B alone (Option B) from `Weekly261125/local_alone_27b.py`, analyzed with the same `analyze_a.py`. `Weekly261202/rebuild_tables.py` reruns these analysis scripts on the logs and rebuilds every table; its output, with a per-question results file and the input hashes, is in `Weekly261202/results/`.
 
 ## Rules fixed before the data
 
@@ -50,7 +50,7 @@ Evaluation set: 20 patients, 200 questions, of which the 91 record-dependent que
 
 - **Week 3 grader.** A matching fix for short gold answers changed the Week 3 scores; I corrected them on October 20 and 21 and pushed the corrections on November 2.
 - **Cut prompts and MinionS (found November 4).** Ollama cut long prompts without an error, and the MinionS runner sent each round's jobs as one conversation, so it got one reply per round. The affected results were set aside. From November 13 on, every worker call is guarded: `"truncate": false`, a check of each prompt's token count, a check that the model stays in GPU memory, and a stop on any failed check. The MinionS fix I first named on November 4 was wrong; Amendment 2 records the right one, and MinionS was later dropped.
-- **27B alone, Option A.** Its first warmup failed its reply check: with no reply schema the model wrote its reasoning before the JSON answer and many replies hit the 300-token limit. I fixed the reply format in section 6 of the November 25 note before a fresh warmup, which passed every check. No evaluation question had been sent.
+- **27B alone, Option A.** Its first warmup failed its reply check: with no reply schema the model wrote its reasoning before the JSON answer and many replies hit the 300-token limit. I fixed the reply format in section 6 of the November 25 note before a fresh warmup, which passed every check. No evaluation question had been sent. The 200 evaluation questions ran on November 29 to 30 with no halt and no failed question; 4 of the 200 replies used the whole 2,048-token budget, over the 1 percent limit, so scoring waits for a decision on which written rule applies (Weekly Report 9).
 - **Limits of the design.** One run per arm, 20 patients, and a 91-question primary set chosen by the cloud model's misses without the record. The supervised arms' final-answer prompt gives an example letter that cloud alone's prompt does not. The worker never sees the answer options, and the plan is written before the record is read; both are choices of this pipeline, not of supervision itself.
 
 ## Repository layout
@@ -64,7 +64,7 @@ Each folder is named after the weekly report it belongs to and runs on its own: 
 - `Weekly261111/`: Weeks 6 and 7. The amendments of November 11 and 13, the closed-book script and the script that forms the record-dependent set, cloud alone with its tests, the guarded 4B worker calls and the 4B alone vote.
 - `Weekly261118/`: Week 7. Amendment 2, the guarded shared-parts runner and its count check, the threshold script, the scorer, 4B alone on the evaluation set, the analysis (`analyze_a.py`), the chart and `results/` (the Question A results, the chart and the list of the 91).
 - `Weekly261125/`: Week 8. Amendment 3, the 27B scoring option and its count check, the drift check, the two 27B alone notes, the per-chunk vote (`local_alone_27b.py`) and the whole record (`whole_record_27b.py`) with their tests, and the comparison of 27B alone with 4B alone.
-- `Weekly261202/`: Week 9. The environment (`environment.md`, `requirements.txt`) and the fixed question sets (`question_sets/`); by December 2 also the per-question results, the input log hashes and the script that rebuilds every table.
+- `Weekly261202/`: Week 9. The environment (`environment.md`, `requirements.txt`) and the fixed question sets (`question_sets/`); the script that rebuilds every table (`rebuild_tables.py`) with its input manifest (`rebuild_manifest.json`); its output in `results/` (the rebuilt tables, the per-question results file and the input hashes); and the lab machine log of hours used (`lab-machine-log.md`).
 
 ## Setup and running
 
