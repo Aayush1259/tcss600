@@ -1,0 +1,503 @@
+{
+ "rule": "note of December 1, 2026; analyze_a.compare unchanged (patient cluster interval, 10,000 replicates, seed 20261105, margin minus 10 points)",
+ "inputs": {
+  "option_a": {
+   "file": "whole_record_27b_eval_wr27_eval.jsonl",
+   "sha256": "a87d30e320173d125997aaa7e18c6bd66100757946707ec5ada0582c9855fb06"
+  },
+  "cloud_alone": {
+   "file": "cloud_alone_eval_pad2_json_20261112_184845.jsonl",
+   "sha256": "403081f5013896b75a833ea11b2cc75ba91b30a951938e28cde7f866ee2eab40"
+  },
+  "option_b": {
+   "file": "local_alone_27b_eval_la27_eval.jsonl",
+   "sha256": "7a31782084b54ed6cc942284963e640fd51d115beaf9e045820916426f51a79a"
+  },
+  "scores_27b": {
+   "file": "scores_27b_eval_eval27.jsonl",
+   "sha256": "e5a8ff80f610258564663c239e4fb34e016de1686e1eaebc72aa0d46b85677ad"
+  },
+  "shared_27b": {
+   "file": "shared_27b_eval_20261102_051205.jsonl",
+   "sha256": "43577a5ecc17a3ba6cdba62253499994941538212e1117f4c9f69c94b6359960"
+  },
+  "set": {
+   "file": "record_dependent_set.json",
+   "sha256": "d288c67194ec25e2daa29b8c71a7416190c1e1942154ddbe6923306dc862e7d7"
+  }
+ },
+ "benchmark_sha256": "82d34d9da47ab279d7aa89a6bdf298c0ac79f1e506e1dd0a3ea69a1ad5e2cb45",
+ "cut_replies": {
+  "count": 4,
+  "of": 200,
+  "questions": [
+   "patient_13 q5",
+   "patient_15 q12",
+   "patient_18 q5",
+   "patient_20 q10"
+  ],
+  "in_the_91": 1
+ },
+ "largest_prompt_tokens": 39051,
+ "primary": {
+  "on_91": {
+   "n_questions": 91,
+   "n_patients": 20,
+   "patients_left_out": [],
+   "questions_per_patient": {
+    "patient_01": 4,
+    "patient_02": 5,
+    "patient_03": 7,
+    "patient_04": 3,
+    "patient_05": 6,
+    "patient_06": 2,
+    "patient_07": 3,
+    "patient_08": 6,
+    "patient_09": 5,
+    "patient_10": 5,
+    "patient_11": 3,
+    "patient_12": 4,
+    "patient_13": 8,
+    "patient_14": 6,
+    "patient_15": 6,
+    "patient_16": 8,
+    "patient_17": 1,
+    "patient_18": 1,
+    "patient_19": 3,
+    "patient_20": 5
+   },
+   "arm_correct": 77,
+   "cloud_alone_correct": 82,
+   "difference_points": -5.49,
+   "interval_points": [
+    -10.91,
+    -1.09
+   ],
+   "question_interval_points": [
+    -10.99,
+    -1.1
+   ],
+   "verdict": "inconclusive",
+   "only_arm_right": 0,
+   "only_cloud_alone_right": 5,
+   "failed_questions": 0,
+   "partial": false
+  },
+  "on_200": {
+   "n_questions": 200,
+   "n_patients": 20,
+   "patients_left_out": [],
+   "questions_per_patient": {
+    "patient_01": 10,
+    "patient_02": 10,
+    "patient_03": 10,
+    "patient_04": 10,
+    "patient_05": 10,
+    "patient_06": 10,
+    "patient_07": 10,
+    "patient_08": 10,
+    "patient_09": 10,
+    "patient_10": 10,
+    "patient_11": 10,
+    "patient_12": 10,
+    "patient_13": 10,
+    "patient_14": 10,
+    "patient_15": 10,
+    "patient_16": 10,
+    "patient_17": 10,
+    "patient_18": 10,
+    "patient_19": 10,
+    "patient_20": 10
+   },
+   "arm_correct": 178,
+   "cloud_alone_correct": 184,
+   "difference_points": -3.0,
+   "interval_points": [
+    -5.5,
+    -1.0
+   ],
+   "question_interval_points": [
+    -5.5,
+    -1.0
+   ],
+   "verdict": "close",
+   "only_arm_right": 0,
+   "only_cloud_alone_right": 6,
+   "failed_questions": 0,
+   "partial": false
+  },
+  "on_109": {
+   "n_questions": 109,
+   "n_patients": 20,
+   "patients_left_out": [],
+   "questions_per_patient": {
+    "patient_01": 6,
+    "patient_02": 5,
+    "patient_03": 3,
+    "patient_04": 7,
+    "patient_05": 4,
+    "patient_06": 8,
+    "patient_07": 7,
+    "patient_08": 4,
+    "patient_09": 5,
+    "patient_10": 5,
+    "patient_11": 7,
+    "patient_12": 6,
+    "patient_13": 2,
+    "patient_14": 4,
+    "patient_15": 4,
+    "patient_16": 2,
+    "patient_17": 9,
+    "patient_18": 9,
+    "patient_19": 7,
+    "patient_20": 5
+   },
+   "arm_correct": 101,
+   "cloud_alone_correct": 102,
+   "difference_points": -0.92,
+   "interval_points": [
+    -2.75,
+    0.0
+   ],
+   "question_interval_points": [
+    -2.75,
+    0.0
+   ],
+   "verdict": "close",
+   "only_arm_right": 0,
+   "only_cloud_alone_right": 1,
+   "failed_questions": 0,
+   "partial": false
+  }
+ },
+ "sensitivity_cut_counted_right": {
+  "on_91": {
+   "n_questions": 91,
+   "n_patients": 20,
+   "patients_left_out": [],
+   "questions_per_patient": {
+    "patient_01": 4,
+    "patient_02": 5,
+    "patient_03": 7,
+    "patient_04": 3,
+    "patient_05": 6,
+    "patient_06": 2,
+    "patient_07": 3,
+    "patient_08": 6,
+    "patient_09": 5,
+    "patient_10": 5,
+    "patient_11": 3,
+    "patient_12": 4,
+    "patient_13": 8,
+    "patient_14": 6,
+    "patient_15": 6,
+    "patient_16": 8,
+    "patient_17": 1,
+    "patient_18": 1,
+    "patient_19": 3,
+    "patient_20": 5
+   },
+   "arm_correct": 78,
+   "cloud_alone_correct": 82,
+   "difference_points": -4.4,
+   "interval_points": [
+    -10.47,
+    1.03
+   ],
+   "question_interval_points": [
+    -9.89,
+    0.0
+   ],
+   "verdict": "inconclusive",
+   "only_arm_right": 1,
+   "only_cloud_alone_right": 5,
+   "failed_questions": 0,
+   "partial": false
+  },
+  "on_200": {
+   "n_questions": 200,
+   "n_patients": 20,
+   "patients_left_out": [],
+   "questions_per_patient": {
+    "patient_01": 10,
+    "patient_02": 10,
+    "patient_03": 10,
+    "patient_04": 10,
+    "patient_05": 10,
+    "patient_06": 10,
+    "patient_07": 10,
+    "patient_08": 10,
+    "patient_09": 10,
+    "patient_10": 10,
+    "patient_11": 10,
+    "patient_12": 10,
+    "patient_13": 10,
+    "patient_14": 10,
+    "patient_15": 10,
+    "patient_16": 10,
+    "patient_17": 10,
+    "patient_18": 10,
+    "patient_19": 10,
+    "patient_20": 10
+   },
+   "arm_correct": 182,
+   "cloud_alone_correct": 184,
+   "difference_points": -1.0,
+   "interval_points": [
+    -4.0,
+    2.0
+   ],
+   "question_interval_points": [
+    -4.0,
+    1.5
+   ],
+   "verdict": "close",
+   "only_arm_right": 3,
+   "only_cloud_alone_right": 5,
+   "failed_questions": 0,
+   "partial": false
+  }
+ },
+ "verdict_on_91": "inconclusive",
+ "second_reading": {
+  "on_91": {
+   "n_questions": 91,
+   "n_patients": 20,
+   "patients_left_out": [],
+   "questions_per_patient": {
+    "patient_01": 4,
+    "patient_02": 5,
+    "patient_03": 7,
+    "patient_04": 3,
+    "patient_05": 6,
+    "patient_06": 2,
+    "patient_07": 3,
+    "patient_08": 6,
+    "patient_09": 5,
+    "patient_10": 5,
+    "patient_11": 3,
+    "patient_12": 4,
+    "patient_13": 8,
+    "patient_14": 6,
+    "patient_15": 6,
+    "patient_16": 8,
+    "patient_17": 1,
+    "patient_18": 1,
+    "patient_19": 3,
+    "patient_20": 5
+   },
+   "arm_correct": 77,
+   "cloud_alone_correct": 82,
+   "difference_points": -5.49,
+   "interval_points": [
+    -10.91,
+    -1.09
+   ],
+   "question_interval_points": [
+    -10.99,
+    -1.1
+   ],
+   "verdict": null,
+   "only_arm_right": 0,
+   "only_cloud_alone_right": 5,
+   "failed_questions": 0,
+   "partial": false
+  },
+  "on_200": {
+   "n_questions": 200,
+   "n_patients": 20,
+   "patients_left_out": [],
+   "questions_per_patient": {
+    "patient_01": 10,
+    "patient_02": 10,
+    "patient_03": 10,
+    "patient_04": 10,
+    "patient_05": 10,
+    "patient_06": 10,
+    "patient_07": 10,
+    "patient_08": 10,
+    "patient_09": 10,
+    "patient_10": 10,
+    "patient_11": 10,
+    "patient_12": 10,
+    "patient_13": 10,
+    "patient_14": 10,
+    "patient_15": 10,
+    "patient_16": 10,
+    "patient_17": 10,
+    "patient_18": 10,
+    "patient_19": 10,
+    "patient_20": 10
+   },
+   "arm_correct": 178,
+   "cloud_alone_correct": 184,
+   "difference_points": -3.0,
+   "interval_points": [
+    -5.5,
+    -1.0
+   ],
+   "question_interval_points": [
+    -5.5,
+    -1.0
+   ],
+   "verdict": null,
+   "only_arm_right": 0,
+   "only_cloud_alone_right": 6,
+   "failed_questions": 0,
+   "partial": false
+  }
+ },
+ "letters": {
+  "option_a_no_strict_letter": 4,
+  "option_a_no_strict_letter_but_second_letter": 0,
+  "cloud_alone_no_strict_letter": 0,
+  "cloud_alone_no_strict_letter_but_second_letter": 0,
+  "option_a_second_differs_from_strict": 0
+ },
+ "against": {
+  "option_b": {
+   "on_91": {
+    "n_questions": 91,
+    "n_patients": 20,
+    "arm_correct": 77,
+    "reference_correct": 56,
+    "difference_points": 23.08,
+    "interval_points": [
+     13.1,
+     32.63
+    ],
+    "question_interval_points": [
+     14.29,
+     32.97
+    ],
+    "rescued": 22,
+    "broken": 1
+   },
+   "on_200": {
+    "n_questions": 200,
+    "n_patients": 20,
+    "arm_correct": 178,
+    "reference_correct": 139,
+    "difference_points": 19.5,
+    "interval_points": [
+     13.0,
+     26.0
+    ],
+    "question_interval_points": [
+     13.5,
+     26.0
+    ],
+    "rescued": 44,
+    "broken": 5
+   }
+  },
+  "plan_once": {
+   "on_91": {
+    "n_questions": 91,
+    "n_patients": 20,
+    "arm_correct": 77,
+    "reference_correct": 74,
+    "difference_points": 3.3,
+    "interval_points": [
+     -3.3,
+     9.76
+    ],
+    "question_interval_points": [
+     -3.3,
+     9.89
+    ],
+    "rescued": 7,
+    "broken": 4
+   },
+   "on_200": {
+    "n_questions": 200,
+    "n_patients": 20,
+    "arm_correct": 178,
+    "reference_correct": 175,
+    "difference_points": 1.5,
+    "interval_points": [
+     -2.0,
+     5.5
+    ],
+    "question_interval_points": [
+     -2.5,
+     6.0
+    ],
+    "rescued": 11,
+    "broken": 8
+   }
+  },
+  "check_every_step": {
+   "on_91": {
+    "n_questions": 91,
+    "n_patients": 20,
+    "arm_correct": 77,
+    "reference_correct": 75,
+    "difference_points": 2.2,
+    "interval_points": [
+     -1.96,
+     7.0
+    ],
+    "question_interval_points": [
+     -3.3,
+     8.79
+    ],
+    "rescued": 5,
+    "broken": 3
+   },
+   "on_200": {
+    "n_questions": 200,
+    "n_patients": 20,
+    "arm_correct": 178,
+    "reference_correct": 175,
+    "difference_points": 1.5,
+    "interval_points": [
+     -1.0,
+     4.0
+    ],
+    "question_interval_points": [
+     -2.5,
+     5.5
+    ],
+    "rescued": 9,
+    "broken": 6
+   }
+  },
+  "triggered_logprob_mean": {
+   "on_91": {
+    "n_questions": 91,
+    "n_patients": 20,
+    "arm_correct": 77,
+    "reference_correct": 76,
+    "difference_points": 1.1,
+    "interval_points": [
+     -4.81,
+     6.85
+    ],
+    "question_interval_points": [
+     -5.49,
+     7.69
+    ],
+    "rescued": 5,
+    "broken": 4
+   },
+   "on_200": {
+    "n_questions": 200,
+    "n_patients": 20,
+    "arm_correct": 178,
+    "reference_correct": 177,
+    "difference_points": 0.5,
+    "interval_points": [
+     -2.5,
+     3.5
+    ],
+    "question_interval_points": [
+     -3.5,
+     4.5
+    ],
+    "rescued": 9,
+    "broken": 8
+   }
+  }
+ }
+}
