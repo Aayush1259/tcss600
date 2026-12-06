@@ -1,6 +1,6 @@
 # TCSS 600 Independent Study: Cloud-Supervised Local LLM Workers
 
-Aayush Modi, University of Washington Tacoma. Advisor: Prof. Wei Cai. Autumn 2026. This README describes the study as of December 1, 2026.
+Aayush Modi, University of Washington Tacoma. Advisor: Prof. Wei Cai. Autumn 2026. This README describes the final state of the study (December 2026).
 
 ## The study
 
@@ -31,7 +31,7 @@ Evaluation set: 20 patients, 200 questions, of which the 91 record-dependent que
 - Option A, one call over the whole record with no supervisor, was 5.5 points below cloud alone on the 91 (interval minus 10.9 to minus 1.1, so inconclusive) and level with the three supervised 27B arms (every interval includes 0), with no cloud call. Its 4 cut replies count as wrong; counting them right does not change its verdict.
 - Plan once used about a tenth of cloud alone's cloud dollars with either worker. That saves about 2.4 cents per question for minutes of local worker time, which has little practical value.
 - The 27B results are exploratory. The 27B supervised arms come from a run of November 6, before my current guards; no prompt in it was cut.
-- Sources: the 4B results in `Weekly261118/results/` (from `Weekly261118/analyze_a.py`); 27B alone (Option B) from `Weekly261125/local_alone_27b.py`, analyzed with the same `analyze_a.py`. `Weekly261202/rebuild_tables.py` reruns these analysis scripts on the logs and rebuilds every table; its output, with a per-question results file and the input hashes, is in `Weekly261202/results/`. Option A was scored by `Weekly261202/score_option_a.py` under the note of December 1; its results are `Weekly261202/results/option_a_results.json` and `option_a_per_question.csv`.
+- Sources: the 4B results in `Weekly261118/results/` (from `Weekly261118/analyze_a.py`); 27B alone (Option B) from `Weekly261125/local_alone_27b.py`, analyzed with the same `analyze_a.py`. `Weekly261202/rebuild_tables.py` reruns these analysis scripts on the logs and rebuilds every table; its output, with a per-question results file and the input hashes, is in `Weekly261202/results/`. Option A was scored by `Weekly261202/score_option_a.py` under the note of December 1; its results are `Weekly261202/results/option_a_results.json` and `option_a_per_question.csv`. `Weekly261202/rebuild_all.py` runs both scripts with one command and checks that every output equals the file in `Weekly261202/results/` (see "Setup and running"). `results/tables.md` was written before Option A was scored, so its Option A row reads "not scored yet"; Option A's numbers are in `option_a_results.json`.
 
 ## Rules fixed before the data
 
@@ -52,7 +52,7 @@ Evaluation set: 20 patients, 200 questions, of which the 91 record-dependent que
 
 - **Week 3 grader.** A matching fix for short gold answers changed the Week 3 scores; I corrected them on October 20 and 21 and pushed the corrections on November 2.
 - **Cut prompts and MinionS (found November 4).** Ollama cut long prompts without an error, and the MinionS runner sent each round's jobs as one conversation, so it got one reply per round. The affected results were set aside. From November 13 on, every worker call is guarded: `"truncate": false`, a check of each prompt's token count, a check that the model stays in GPU memory, and a stop on any failed check. The MinionS fix I first named on November 4 was wrong; Amendment 2 records the right one, and MinionS was later dropped.
-- **27B alone, Option A.** Its first warmup failed its reply check: with no reply schema the model wrote its reasoning before the JSON answer and many replies hit the 300-token limit. I fixed the reply format in section 6 of the November 25 note before a fresh warmup, which passed every check. No evaluation question had been sent. The 200 evaluation questions ran on November 29 to 30 with no halt and no failed question; 4 of the 200 replies used the whole 2,048-token budget, over the 1 percent limit. Amendment 2 keeps such results in the analysis with the count reported, so I scored Option A with the 4 counted wrong, under a note pushed before any grade, and asked Prof. Cai to confirm the rule in Weekly Report 9.
+- **27B alone, Option A.** Its first warmup failed its reply check: with no reply schema the model wrote its reasoning before the JSON answer and many replies hit the 300-token limit. I fixed the reply format in section 6 of the November 25 note before a fresh warmup, which passed every check. No evaluation question had been sent. The 200 evaluation questions ran on November 29 to 30 with no halt and no failed question; 4 of the 200 replies used the whole 2,048-token budget, over the 1 percent limit. Amendment 2 keeps such results in the analysis with the count reported, so I scored Option A with the 4 counted wrong, under a note pushed before any grade. Prof. Cai confirmed this reading on December 3.
 - **Limits of the design.** One run per arm, 20 patients, and a 91-question primary set chosen by the cloud model's misses without the record. The supervised arms' final-answer prompt gives an example letter that cloud alone's prompt does not. The worker never sees the answer options, and the plan is written before the record is read; both are choices of this pipeline, not of supervision itself.
 
 ## Repository layout
@@ -66,7 +66,7 @@ Each folder is named after the weekly report it belongs to and runs on its own: 
 - `Weekly261111/`: Weeks 6 and 7. The amendments of November 11 and 13, the closed-book script and the script that forms the record-dependent set, cloud alone with its tests, the guarded 4B worker calls and the 4B alone vote.
 - `Weekly261118/`: Week 7. Amendment 2, the guarded shared-parts runner and its count check, the threshold script, the scorer, 4B alone on the evaluation set, the analysis (`analyze_a.py`), the chart and `results/` (the Question A results, the chart and the list of the 91).
 - `Weekly261125/`: Week 8. Amendment 3, the 27B scoring option and its count check, the drift check, the two 27B alone notes, the per-chunk vote (`local_alone_27b.py`) and the whole record (`whole_record_27b.py`) with their tests, and the comparison of 27B alone with 4B alone.
-- `Weekly261202/`: Week 9. The environment (`environment.md`, `requirements.txt`) and the fixed question sets (`question_sets/`); the script that rebuilds every table (`rebuild_tables.py`) with its input manifest (`rebuild_manifest.json`); its output in `results/` (the rebuilt tables, the per-question results file and the input hashes); the lab machine log of hours used (`lab-machine-log.md`); and Option A's scoring note, script and test (`note-2026-12-01-option-a-scoring.md`, `score_option_a.py`, `test_score_option_a.py`) with its results in `results/` (`option_a_results.json`, `option_a_per_question.csv`).
+- `Weekly261202/`: Week 9. The environment (`environment.md`, `requirements.txt`) and the fixed question sets (`question_sets/`); the script that rebuilds every table (`rebuild_tables.py`) with its input manifest (`rebuild_manifest.json`); its output in `results/` (the rebuilt tables, the per-question results file and the input hashes); the lab machine log of hours used (`lab-machine-log.md`); Option A's scoring note, script and test (`note-2026-12-01-option-a-scoring.md`, `score_option_a.py`, `test_score_option_a.py`) with its results in `results/` (`option_a_results.json`, `option_a_per_question.csv`); and `rebuild_all.py`, which runs both rebuild scripts with one command.
 
 ## Setup and running
 
@@ -74,6 +74,14 @@ Each folder is named after the weekly report it belongs to and runs on its own: 
 2. Download LongHealth's `benchmark_v5.json` to `~/LongHealth/data/` and copy `Weekly261202/question_sets/warmup_ids.json` and `eval_ids.json` to your home folder; check them against `SHA256SUMS.txt`.
 3. Put the Gemini key in a `.env` file as `GEMINI_API_KEY`; git ignores it.
 4. Run each script from inside its week folder. Each script's opening comment gives its commands, and run logs go to the folder named by `BASELINE_LOG_DIR`. From Week 7 on, the scripts that call the cloud stop at the cost caps their amendment sets.
+5. To rebuild every reported table with one command, run from `Weekly261202/`:
+
+   ```bash
+   python rebuild_all.py --logs-root <folder with the logs> --code-root <repository root> \
+       --option-a-log <path to whole_record_27b_eval_wr27_eval.jsonl> --out <new folder>
+   ```
+
+   It is read-only and calls no model or cloud service. It checks the SHA-256 of every log named in `rebuild_manifest.json`, reruns the analysis, scores Option A, and compares each output with the file of the same name in `results/`. Exit code 0 means every table was reproduced exactly. The logs themselves are not in the repository, because they contain benchmark text.
 
 ## Reporting rule
 
