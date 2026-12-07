@@ -5,13 +5,13 @@ Aayush Modi. Advisor: Prof. Wei Cai.
 
 This repository holds the code, the rules fixed before each analysis, and the result files of my independent study. It describes the final state of the study (December 2026).
 
-**In one paragraph.** A small language model runs locally as a worker and reads long patient records from the LongHealth benchmark; a cloud model (`gemini-3.8-flash`) supervises it without ever reading the record. I tested whether this comes close to the cloud model reading the whole record alone, and at what cost. With the 4B worker on my laptop it did not: on the 91 questions that need the record, the supervised 4B system scored 48 and 49 against cloud alone's 82. With the 27B worker on a lab workstation, the gap mostly closed, and in a single exploratory run 27B reading the whole record in one call, with no cloud call at all, scored 77. Together these results point to one bottleneck: whether the local worker reads the record completely and correctly.
+**In one paragraph.** A small language model runs locally as a worker and reads long patient records from the LongHealth benchmark; a cloud model (`gemini-3.8-flash`) supervises it without reading the full record: it sees the question, the options and the worker's short findings with their supporting quotes. I tested whether this comes close to the cloud model reading the whole record alone, and at what cost. With the 4B worker on my laptop it did not: on the 91 questions that need the record, the supervised 4B system scored 48 and 49 against cloud alone's 82. With the 27B worker on a lab workstation, the gap mostly closed, and in a single exploratory run 27B reading the whole record in one call, with no cloud call at all, scored 77. Together these results are consistent with one bottleneck, as this pipeline poses the task: whether the local worker reads the record completely and correctly.
 
 ## Contents
 
 1. [Questions and answers](#questions-and-answers)
 2. [Key results](#key-results)
-3. [Reproduce every reported table](#reproduce-every-reported-table)
+3. [Reproduce every results table](#reproduce-every-results-table)
 4. [How the study was run](#how-the-study-was-run)
 5. [Rules fixed before the data](#rules-fixed-before-the-data)
 6. [Corrections and limitations](#corrections-and-limitations)
@@ -25,7 +25,7 @@ This repository holds the code, the rules fixed before each analysis, and the re
 |---|---|---|
 | **Question A** (primary from November 5; RQ2 of my proposal): do the supervised arms, plan once and check every step, with the 4B worker, come within 10 points of cloud alone on the 91 record-dependent questions, and at what cost? | answered | No. Both 4B arms were worse than cloud alone (more than 36 points below), at about a tenth of its cloud cost. |
 | **Question B** (exploratory; RQ1): does the worker's log-prob signal pick the steps worth reviewing? | cannot be judged | Under the pre-registered rule, the signal is judged only if reviewing every step beats plan once. It did not, with either worker, so there was nothing for the signal to save. |
-| **27B worker** (exploratory; RQ3): what changes with a stronger worker? | answered descriptively | The supervised 27B arms were inconclusive on the 91 and close on all 200. 27B needed far fewer redos than 4B. 27B alone reading the whole record in one call (Option A) was level with the supervised 27B arms. |
+| **27B worker** (exploratory; RQ3): what changes with a stronger worker? | answered descriptively | The supervised 27B arms were inconclusive on the 91 and close on all 200. 27B needed far fewer redos than 4B. 27B alone reading the whole record in one call (Option A) was not detectably different from the supervised 27B arms. |
 
 Question A became primary on November 5, when the oracle, the agreement signal, the random controls and the Holm tests were paused with my advisor's agreement; MinionS was dropped with his permission on November 13. The rule files below record each change.
 
@@ -42,15 +42,15 @@ Evaluation set: 20 patients and 200 questions, of which the 91 record-dependent 
 | local alone, per-chunk vote (no supervisor) | 35 | 56 | 107 | 139 |
 | 27B alone, whole record in one call (Option A) | | 77 (inconclusive) | | 178 |
 
-- **Verdicts** (the words in parentheses) follow the rule of my amendment of November 12: an arm is close if the whole 95 percent patient cluster interval of its difference from cloud alone lies above minus 10 points, worse if it lies below, and inconclusive otherwise. They are given for the two primary arms and, as my note of November 23 fixed, for Option A.
-- **Option A**, one call over the whole record with no supervisor, was 5.5 points below cloud alone on the 91 (interval minus 10.9 to minus 1.1, so inconclusive) and level with the three supervised 27B arms (every interval includes 0), with no cloud call. Its 4 cut replies count as wrong; counting them right does not change its verdict.
+- **Verdicts** (the words in parentheses) follow the rule of my amendment dated November 13 (pushed November 12): an arm is close if the whole 95 percent patient cluster interval of its difference from cloud alone lies above minus 10 points, worse if it lies below, and inconclusive otherwise. They are given for the two primary arms and, as my note of November 23 fixed, for Option A.
+- **Option A**, one call over the whole record with no supervisor, was 5.5 points below cloud alone on the 91 (interval minus 10.9 to minus 1.1, so inconclusive) and not detectably different from the three supervised 27B arms (every interval includes 0), with no cloud call. Its 4 cut replies count as wrong; counting them right does not change its verdict.
 - **Cost.** Plan once used about a tenth of cloud alone's cloud dollars with either worker. That saves about 2.4 cents per question for minutes of local worker time, which has little practical value.
 - **Review.** Across all 200 questions with the 4B worker, check every step made 735 cloud reviews; they rescued 5 answers and broke 4.
 - The 27B results are exploratory. The 27B supervised arms come from a run of November 6, before my current guards; no prompt in it was cut.
 
-## Reproduce every reported table
+## Reproduce every results table
 
-One command rebuilds every reported table from the logs and checks the result against the files in `Weekly261202/results/`. It is read-only and calls no model or cloud service. Run it from `Weekly261202/`:
+One command rebuilds every results table and result number of the final report from the logs and checks the result against the files in `Weekly261202/results/`. It is read-only and calls no model or cloud service. Run it from `Weekly261202/`:
 
 ```bash
 python rebuild_all.py --logs-root <folder with the logs> --code-root <repository root> \
@@ -63,7 +63,7 @@ What it does:
 2. `score_option_a.py` checks its code and input hashes, rebuilds the 200 Option A records, regrades every reply, and requires the reported counts to match.
 3. Each of the five output files (`tables.md`, `per_question_results.csv`, `input_hashes.txt`, `option_a_results.json`, `option_a_per_question.csv`) must equal the pushed file byte for byte.
 
-Exit code 0 means every table was reproduced exactly. It passed every check from a fresh clone on December 6, 2026. The logs themselves are not in the repository, because they contain benchmark text; their names and hashes are in the manifest. `results/tables.md` was written before Option A was scored, so its Option A row reads "not scored yet"; Option A's numbers are in `option_a_results.json`.
+Exit code 0 means every results table was reproduced exactly. The report's warmup and lab-hours tables are taken from the warmup logs and from `Weekly261202/lab-machine-log.md`, not rebuilt by this command. It passed every check from a fresh clone on December 6, 2026. The logs themselves are not in the repository, because they contain benchmark text; their names and hashes are in the manifest. `results/tables.md` was written before Option A was scored, so its Option A row reads "not scored yet"; Option A's numbers are in `option_a_results.json`.
 
 ## How the study was run
 
