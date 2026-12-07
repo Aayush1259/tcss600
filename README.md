@@ -65,6 +65,8 @@ What it does:
 
 Exit code 0 means every results table was reproduced exactly. The report's warmup and lab-hours tables are taken from the warmup logs and from `Weekly261202/lab-machine-log.md`, not rebuilt by this command. It passed every check from a fresh clone on December 6, 2026. The logs themselves are not in the repository, because they contain benchmark text; their names and hashes are in the manifest. `results/tables.md` was written before Option A was scored, so its Option A row reads "not scored yet"; Option A's numbers are in `option_a_results.json`.
 
+The question-level oracle in the final report (post hoc, descriptive) comes from `Weekly261202/oracle_question_level.py`, run from the repository root with `python Weekly261202/oracle_question_level.py`. It reads `results/per_question_results.csv`, uses the same frozen interval function (`analyze_a.compare`), and first reproduces two reported intervals as a check; its output is in `results/oracle_question_level.txt`.
+
 ## How the study was run
 
 - **Benchmark.** LongHealth: fictional patient records with five-option questions. 20 warmup questions (one per patient) were used for prompts and thresholds only; 200 evaluation questions (10 per patient) were fixed by hash before any evaluation run.

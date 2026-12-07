@@ -1,0 +1,7 @@
+input sha256: 0e26c6910e09c2561a588239e675deee965ee174f50c0e874233195b465b9cbd
+control, 4B plan once, 91: 48 of 91 (cloud alone 82); difference -37.4 points, interval -47.7 to -26.5
+control, 27B plan once, 200: 175 of 200 (cloud alone 184); difference -4.5 points, interval -8.0 to -1.5
+oracle, 4B, 91: 51 of 91 (cloud alone 82); difference -34.1 points, interval -44.0 to -23.2
+oracle, 4B, 200: 143 of 200 (cloud alone 184); difference -20.5 points, interval -27.0 to -13.0
+oracle, 27B, 91: 77 of 91 (cloud alone 82); difference -5.5 points, interval -10.5 to -1.2
+oracle, 27B, 200: 178 of 200 (cloud alone 184); difference -3.0 points, interval -5.5 to -0.5
